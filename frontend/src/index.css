@@ -1,17 +1,76 @@
 @import "tailwindcss";
 
 @theme {
-  --color-bg: #0a0a0a;
-  --color-surface: #161616;
-  --color-fg: #f4f4f2;
-  --color-muted: #8a8a85;
-  --color-accent: #c6ff3d;
-  --font-display: "Space Grotesk", sans-serif;
-  --font-body: "Inter", sans-serif;
+  --color-bg: #08080a;
+  --color-surface: #101013;
+  --color-raised: #17171b;
+  --color-line: #26262c;
+  --color-fg: #f3f3ee;
+  --color-muted: #9b9b94;
+  --color-accent: #e9ff2f;
+  --color-accent-ink: #0b0c00;
+  --font-display: "Space Grotesk", ui-sans-serif, system-ui, sans-serif;
+  --font-body: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 5rem;
+  color-scheme: dark;
 }
 
 body {
   background-color: var(--color-bg);
   color: var(--color-fg);
   font-family: var(--font-body);
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+
+::selection {
+  background: var(--color-accent);
+  color: var(--color-accent-ink);
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 3px;
+}
+
+/* One restrained glow, used behind the hero only. */
+.hero-glow {
+  background:
+    radial-gradient(60% 50% at 15% 0%, rgb(233 255 47 / 0.10), transparent 70%),
+    radial-gradient(40% 40% at 90% 30%, rgb(233 255 47 / 0.04), transparent 70%);
+}
+
+.glow-text {
+  text-shadow: 0 0 32px rgb(233 255 47 / 0.35);
+}
+
+/* Scroll reveal. Content is only hidden when JS has opted in (html.js),
+   so the page stays fully readable without scripting. */
+.js .reveal {
+  opacity: 0;
+  transform: translateY(14px);
+  transition: opacity 0.6s ease, transform 0.6s ease;
+}
+.js .reveal.is-visible {
+  opacity: 1;
+  transform: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .js .reveal {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+}
+
+@media print {
+  header, footer, #contact form { display: none; }
+  body { background: #fff; color: #000; }
 }

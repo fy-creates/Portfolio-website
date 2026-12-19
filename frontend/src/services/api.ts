@@ -36,3 +36,17 @@ export async function fetchDashboard() {
 export function logout() {
   localStorage.removeItem('admin_token');
 }
+
+export type ContactPayload = { name: string; email: string; message: string };
+
+export async function sendContactMessage(payload: ContactPayload): Promise<void> {
+  const res = await fetch(`${API_BASE}/api/contact`, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify(payload),
+  });
+  if (!res.ok) {
+    const body = await res.json().catch(() => null);
+    throw new Error(body?.error || 'Could not send your message.');
+  }
+}
