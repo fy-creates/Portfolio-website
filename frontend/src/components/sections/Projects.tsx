@@ -40,18 +40,29 @@ export default function Projects() {
         ))}
       </ul>
 
-      <h3 className="mt-14 font-display tracking-tight text-lg font-semibold">More work</h3>
-      <ul className="mt-4 divide-y divide-line border-y border-line">
-        {more.map((m) => (
-          <li key={m.name} className="py-5">
-<Reveal>
-            <h4 className="font-medium">{m.name} <span className="text-sm text-muted">({m.status})</span></h4>
-            <p className="mt-1 text-sm leading-relaxed text-muted">{m.description}</p>
-            <Links name={m.name} links={m.links} /></Reveal>
-
-          </li>
-        ))}
-      </ul>
+      <h3 className="mb-4 mt-14 font-display text-lg font-semibold tracking-tight">More work</h3>
+      <Reveal>
+        <table className="table">
+          <caption className="sr-only">More projects</caption>
+          <thead>
+            <tr><th scope="col">Project</th><th scope="col">About</th></tr>
+          </thead>
+          <tbody>
+            {more.map((m) => (
+              <tr key={m.name}>
+                <th scope="row">
+                  {m.name}
+                  <span className="block text-sm font-normal text-muted">{m.status}</span>
+                </th>
+                <td>
+                  {m.description}
+                  <Links name={m.name} links={m.links} />
+                </td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </Reveal>
     </Section>
   );
 }

@@ -7,19 +7,26 @@ const interests = [
   ['Software architecture', 'Keeping systems modular and testable as they grow.'],
 ] as const;
 
+
 export default function Research() {
   return (
     <Section id="research" title="Research interests">
-      <ul className="space-y-5">
-        {interests.map(([title, text]) => (
-          <li key={title}>
-<Reveal>
-            <h3 className="font-medium">{title}</h3>
-            <p className="mt-1 leading-relaxed text-muted">{text}</p>
-          </Reveal>
-</li>
-        ))}
-      </ul>
+      <Reveal>
+        <table className="table">
+          <caption className="sr-only">Research interests</caption>
+          <thead>
+            <tr><th scope="col">Area</th><th scope="col">Focus</th></tr>
+          </thead>
+          <tbody>
+            {interests.map(([title, text]) => (
+              <tr key={title}>
+                <th scope="row">{title}</th>
+                <td>{text}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </Reveal>
     </Section>
   );
 }

@@ -130,7 +130,7 @@ export const more: MoreProject[] = [
     name: 'This portfolio',
     status: 'Live',
     description:
-      'A React frontend with an Express and PostgreSQL backend that stores contact messages and powers a private admin dashboard for visits and messages.',
+      'A React frontend with an Express and PostgreSQL backend that records page visits for a private admin dashboard.',
     stack: ['React', 'TypeScript', 'Tailwind CSS', 'Express', 'PostgreSQL', 'Neon'],
     links: { github: 'https://github.com/fy-creates/Portfolio-website' },
   },
