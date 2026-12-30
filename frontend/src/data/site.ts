@@ -2,11 +2,14 @@ export const site = {
   brand: 'FY',
   fullName: 'Okorie Ifeanyi John',
   role: 'Software Engineer',
-  location: 'Nigeria',
+  location: 'Lagos, Nigeria',
   school: 'Vision University',
-  // Taken from the existing resume.pdf in this repository.
+  // Taken from the resumes.
   email: 'okorieifeanyi071@gmail.com',
-  resume: { href: '/resume.pdf', filename: 'FY-Okorie-Ifeanyi-John-Resume.pdf' },
+  resumes: [
+    { label: 'Frontend CV', href: '/resume-frontend.pdf', filename: 'Ifeanyi-Okorie-Frontend-CV.pdf' },
+    { label: 'Software CV', href: '/resume-software.pdf', filename: 'Ifeanyi-Okorie-Software-Engineering-CV.pdf' },
+  ],
 } as const;
 
 export const socials = [

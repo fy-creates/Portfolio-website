@@ -5,7 +5,8 @@ export default function Education() {
     <Section id="education" title="Education">
       <h3 className="font-medium">B.Sc. Computer Science</h3>
       <p className="mt-1 text-muted">Vision University, Ogun State, Nigeria</p>
-      <p className="text-sm text-muted">400 level, expected graduation 2027</p>
+      <p className="text-sm text-muted">400 level, 2024 to present, expected graduation 2027</p>
+      <p className="mt-3 text-muted">Final year project: TEMi, where I am the main engineer.</p>
     </Section>
   );
 }

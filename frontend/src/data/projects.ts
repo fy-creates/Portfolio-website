@@ -28,7 +28,7 @@ export const featured: Project[] = [
       'A demo mode, off by default and enabled with an environment flag, lets reviewers walk through every portal without credentials.',
       'Shared UI primitives (Card, Button, Input, Badge, StatCard) and design tokens keep the three areas consistent.',
     ],
-    stack: ['React', 'Vite', 'Tailwind CSS', 'React Router', 'Lucide React'],
+    stack: ['React', 'Vite', 'Tailwind CSS', 'React Router', 'Recharts', 'React Hook Form', 'Lucide React'],
     visual: {
       kind: 'roles',
       title: 'Three role-based areas',
@@ -107,8 +107,8 @@ export const more: MoreProject[] = [
     name: 'UniApply NG',
     status: 'In development',
     description:
-      'A Nigerian university admission assistant that matches students to eligible universities using JAMB and WAEC results, with authentication and document upload and processing.',
-    stack: ['FastAPI', 'PostgreSQL', 'React', 'Celery', 'Backblaze B2'],
+      'A university admission assistant that matches JAMB and WAEC results to eligible courses, with JWT authentication, application tracking and background document processing with OCR fallback.',
+    stack: ['React', 'FastAPI', 'PostgreSQL', 'Celery', 'Redis'],
     links: {},
   },
   {
@@ -120,11 +120,18 @@ export const more: MoreProject[] = [
     links: { github: 'https://github.com/fy-creates/IK-sylvester' },
   },
   {
+    name: 'FY Creative Studios website',
+    status: 'Built',
+    description: 'A dark-themed studio site with a custom cursor, image lightbox and contact form.',
+    stack: ['HTML', 'CSS', 'JavaScript'],
+    links: { live: 'https://fy-creates.github.io/FYCREATIVESTUDIO/' },
+  },
+  {
     name: 'This portfolio',
     status: 'Live',
     description:
       'A React frontend with an Express and PostgreSQL backend that stores contact messages and powers a private admin dashboard for visits and messages.',
-    stack: ['React', 'TypeScript', 'Tailwind CSS', 'Express', 'PostgreSQL', 'Prisma'],
+    stack: ['React', 'TypeScript', 'Tailwind CSS', 'Express', 'PostgreSQL', 'Neon'],
     links: { github: 'https://github.com/fy-creates/Portfolio-website' },
   },
 ];

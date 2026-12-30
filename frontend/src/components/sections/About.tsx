@@ -46,7 +46,11 @@ export default function About() {
             </li>
           ))}
           <li><a href={`mailto:${site.email}`} className={button}><Mail size={15} /> Email</a></li>
-          <li><a href={site.resume.href} download={site.resume.filename} className={button}><Download size={15} /> Resume</a></li>
+          {site.resumes.map((r) => (
+            <li key={r.href}>
+              <a href={r.href} download={r.filename} className={button}><Download size={15} /> {r.label}</a>
+            </li>
+          ))}
         </ul>
       </div>
     </section>

@@ -8,7 +8,8 @@ export const skillGroups: SkillGroup[] = [
       { name: 'Python' },
       { name: 'HTML' },
       { name: 'CSS' },
-      { name: 'TypeScript', note: 'learning' },
+      { name: 'TypeScript' },
+      { name: 'SQL' },
     ],
   },
   {
@@ -19,6 +20,7 @@ export const skillGroups: SkillGroup[] = [
       { name: 'Tailwind CSS' },
       { name: 'React Router' },
       { name: 'Lucide React' },
+      { name: 'Framer Motion' },
       { name: 'Responsive web development' },
       { name: 'Component-based architecture' },
     ],
@@ -33,6 +35,11 @@ export const skillGroups: SkillGroup[] = [
       { name: 'REST API development and integration' },
       { name: 'Node.js and Express' },
       { name: 'PostgreSQL' },
+      { name: 'SQLAlchemy' },
+      { name: 'Celery' },
+      { name: 'Redis' },
+      { name: 'Authentication' },
+      { name: 'Database design' },
     ],
   },
   {
@@ -46,7 +53,13 @@ export const skillGroups: SkillGroup[] = [
       { name: 'Pytest' },
       { name: 'Ruff' },
       { name: 'NPM' },
+      { name: 'Render' },
+      { name: 'Vercel' },
     ],
+  },
+  {
+    title: 'Design',
+    items: [{ name: 'UI/UX design' }, { name: 'Photoshop' }, { name: 'Canva' }],
   },
   {
     title: 'AI and automation',
