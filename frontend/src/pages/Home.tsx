@@ -1,4 +1,4 @@
-import Header from '../components/layout/Header';
+import ThemeToggle from '../components/ui/ThemeToggle';
 import Footer from '../components/layout/Footer';
 import About from '../components/sections/About';
 import Projects from '../components/sections/Projects';
@@ -16,7 +16,9 @@ export default function Home() {
       >
         Skip to content
       </a>
-      <Header />
+      <div className="absolute right-4 top-4">
+        <ThemeToggle />
+      </div>
       <main>
         <About />
         <Projects />

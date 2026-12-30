@@ -3,14 +3,14 @@ import { Download, Mail } from 'lucide-react';
 import { SocialIcon } from '../ui/Icons';
 import { site, socials } from '../../data/site';
 
-const button = 'inline-flex items-center gap-2 rounded-full border border-line px-4 py-2 text-sm hover:border-accent hover:text-accent';
+const button = 'inline-flex items-center gap-2 rounded-sm border border-line px-4 py-2 text-sm hover:border-accent hover:text-accent';
 
 export default function About() {
   // Put your picture at public/me.jpg. Initials show until then.
   const [hasPhoto, setHasPhoto] = useState(true);
 
   return (
-    <section id="about" aria-labelledby="about-title" className="pt-32 pb-16">
+    <section id="about" aria-labelledby="about-title" className="pt-24 pb-16">
       <div className="mx-auto grid w-full max-w-3xl items-center gap-10 px-5 sm:grid-cols-[1fr_auto]">
         <div className="sm:order-2">
           {hasPhoto ? (

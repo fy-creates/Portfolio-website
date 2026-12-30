@@ -18,15 +18,6 @@ export const socials = [
   { id: 'x', label: 'X', href: 'https://x.com/FY_lowkey' },
 ] as const;
 
-export const nav = [
-  { label: 'About', href: '#about' },
-  { label: 'Projects', href: '#projects' },
-  { label: 'Education', href: '#education' },
-  { label: 'Skills', href: '#skills' },
-  { label: 'Research', href: '#research' },
-  { label: 'Contact', href: '#contact' },
-] as const;
-
 export const ventures = [
   {
     name: 'FY Creative Studios',
