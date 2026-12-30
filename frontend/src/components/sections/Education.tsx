@@ -21,7 +21,11 @@ export default function Education() {
             </tr>
             <tr>
               <th scope="row">Final year project</th>
-              <td>TEMi</td>
+              <td>
+                TEMi, a personal intelligent system that its owner controls. It is designed to connect local and cloud AI
+                models, memory and tools, keep private data off cloud models, and ask permission before sensitive actions.
+                <span className="mt-1 block text-sm">Planned stack: React, TypeScript, FastAPI, PostgreSQL with pgvector, Ollama.</span>
+              </td>
             </tr>
           </tbody>
         </table>
