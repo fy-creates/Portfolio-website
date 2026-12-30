@@ -23,18 +23,18 @@ export default function About() {
               className="h-40 w-40 rounded-full border border-line object-cover sm:h-52 sm:w-52"
             />
           ) : (
-            <div aria-hidden className="flex h-40 w-40 items-center justify-center rounded-full border border-line bg-surface font-display text-4xl sm:h-52 sm:w-52">
+            <div aria-hidden className="flex h-40 w-40 items-center justify-center rounded-full border border-line bg-surface font-display tracking-tight text-4xl sm:h-52 sm:w-52">
               FY
             </div>
           )}
         </div>
         <div>
-          <h1 id="about-title" className="font-display text-4xl font-bold leading-tight sm:text-5xl">{site.fullName}</h1>
+          <h1 id="about-title" className="font-display tracking-tight text-4xl font-semibold leading-tight sm:text-5xl">{site.fullName}</h1>
           <p className="mt-2 text-lg text-accent">Software and frontend engineer</p>
           <p className="mt-5 leading-relaxed text-muted">
-            I’m FY, a 400-level Computer Science student at {site.school}. My strongest ground is the frontend with
-            React and Tailwind CSS, and I’m extending into backend services with Python and FastAPI and into
-            AI-powered applications. I founded FY Creative Studios and co-founded Zenvic.
+            I’m FY, a Computer Science student who enjoys turning real problems into clear, responsive web
+            applications. I work mostly in React and Tailwind CSS on the frontend, with Python and FastAPI behind it,
+            and I’m exploring how AI can make everyday tools more useful.
           </p>
         </div>
         <ul className="flex flex-wrap gap-2 sm:order-3 sm:col-span-2">

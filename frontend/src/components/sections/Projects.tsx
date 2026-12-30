@@ -19,7 +19,7 @@ export default function Projects() {
       <ul className="space-y-12">
         {featured.map((p) => (
           <li key={p.slug}>
-            <h3 className="font-display text-xl font-bold">{p.name}</h3>
+            <h3 className="font-display tracking-tight text-xl font-semibold">{p.name}</h3>
             <p className="text-sm text-accent">{p.status}</p>
             <p className="mt-3 leading-relaxed text-muted">{p.summary}</p>
             <ul className="mt-4 flex flex-wrap gap-2">
@@ -37,7 +37,7 @@ export default function Projects() {
         ))}
       </ul>
 
-      <h3 className="mt-14 font-display text-lg font-bold">More work</h3>
+      <h3 className="mt-14 font-display tracking-tight text-lg font-semibold">More work</h3>
       <ul className="mt-4 divide-y divide-line border-y border-line">
         {more.map((m) => (
           <li key={m.name} className="py-5">

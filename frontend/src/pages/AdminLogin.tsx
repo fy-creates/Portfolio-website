@@ -27,7 +27,7 @@ export default function AdminLogin() {
   return (
     <div className="min-h-screen flex items-center justify-center px-6 bg-bg">
       <div className="w-full max-w-sm">
-        <h1 className="font-display font-bold text-2xl text-fg mb-2">Admin Login</h1>
+        <h1 className="font-display font-semibold text-2xl text-fg mb-2">Admin Login</h1>
         <p className="text-muted text-sm mb-8">Enter your admin password to access the dashboard.</p>
 
         <form onSubmit={handleSubmit} className="space-y-4">

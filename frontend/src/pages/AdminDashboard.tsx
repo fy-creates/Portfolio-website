@@ -67,7 +67,7 @@ export default function AdminDashboard() {
     <div className="min-h-screen bg-bg text-fg">
       <header className="border-b border-surface bg-bg/80 backdrop-blur sticky top-0 z-50">
         <div className="max-w-6xl mx-auto px-6 py-4 flex items-center justify-between">
-          <h1 className="font-display font-bold text-xl">Admin Dashboard</h1>
+          <h1 className="font-display font-semibold text-xl">Admin Dashboard</h1>
           <button
             onClick={handleLogout}
             className="flex items-center gap-2 text-sm text-muted hover:text-fg transition-colors"
@@ -100,26 +100,26 @@ export default function AdminDashboard() {
                 <Eye size={18} className="text-accent" />
                 <span className="text-muted text-sm">Total Views</span>
               </div>
-              <p className="font-display font-bold text-3xl text-fg">{stats.totalViews}</p>
+              <p className="font-display font-semibold text-3xl text-fg">{stats.totalViews}</p>
             </div>
             <div className="bg-surface border border-surface/50 rounded-2xl p-6">
               <div className="flex items-center gap-3 mb-2">
                 <Users size={18} className="text-accent" />
                 <span className="text-muted text-sm">Unique Visitors</span>
               </div>
-              <p className="font-display font-bold text-3xl text-fg">{stats.uniqueVisitors}</p>
+              <p className="font-display font-semibold text-3xl text-fg">{stats.uniqueVisitors}</p>
             </div>
             <div className="bg-surface border border-surface/50 rounded-2xl p-6">
               <div className="flex items-center gap-3 mb-2">
                 <MessageSquare size={18} className="text-accent" />
                 <span className="text-muted text-sm">Messages</span>
               </div>
-              <p className="font-display font-bold text-3xl text-fg">{stats.totalMessages}</p>
+              <p className="font-display font-semibold text-3xl text-fg">{stats.totalMessages}</p>
             </div>
           </div>
         )}
 
-        <h2 className="font-display font-bold text-lg mb-4 flex items-center gap-2">
+        <h2 className="font-display font-semibold text-lg mb-4 flex items-center gap-2">
           <MessageSquare size={18} className="text-accent" />
           Contact Messages
         </h2>
