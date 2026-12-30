@@ -4,16 +4,7 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="theme-color" content="#08080a" />
-    <script>
-      (function () {
-        var t;
-        try { t = localStorage.getItem('theme'); } catch (e) {}
-        if (t !== 'light' && t !== 'dark') t = matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark';
-        document.documentElement.dataset.theme = t;
-        document.documentElement.classList.add('js');
-        document.querySelector('meta[name="theme-color"]').content = t === 'light' ? '#fbfbf8' : '#08080a';
-      })();
-    </script>
+    <script src="/theme.js"></script>
 
     <title>Ifeanyi Okorie (FY) | Software and Frontend Engineer</title>
     <meta name="description" content="Portfolio of Ifeanyi Okorie (FY), a software and frontend engineer in Lagos, Nigeria, building web applications with React, TypeScript, Tailwind CSS and FastAPI." />
