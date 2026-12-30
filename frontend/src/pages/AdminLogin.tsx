@@ -1,7 +1,7 @@
-import { useState } from 'react';
-import { useNavigate } from 'react-router-dom';
+import { useState, type FormEvent } from 'react';
+import { Link, useNavigate } from 'react-router-dom';
+import ThemeToggle from '../components/ui/ThemeToggle';
 import { adminLogin } from '../services/api';
-import { Lock, Eye, EyeOff } from 'lucide-react';
 
 export default function AdminLogin() {
   const [password, setPassword] = useState('');
@@ -10,61 +10,48 @@ export default function AdminLogin() {
   const [loading, setLoading] = useState(false);
   const navigate = useNavigate();
 
-  const handleSubmit = async (e: React.FormEvent) => {
+  async function onSubmit(e: FormEvent) {
     e.preventDefault();
     setLoading(true);
     setError('');
     try {
       await adminLogin(password);
       navigate('/admin');
-    } catch {
-      setError('Invalid password');
+    } catch (err) {
+      setError(err instanceof TypeError ? 'Cannot reach the server.' : (err as Error).message);
     } finally {
       setLoading(false);
     }
-  };
+  }
 
   return (
-    <div className="min-h-screen flex items-center justify-center px-6 bg-bg">
-      <div className="w-full max-w-sm">
-        <h1 className="font-display font-semibold text-2xl text-fg mb-2">Admin Login</h1>
-        <p className="text-muted text-sm mb-8">Enter your admin password to access the dashboard.</p>
-
-        <form onSubmit={handleSubmit} className="space-y-4">
-          <div className="relative">
+    <main className="flex min-h-screen items-center justify-center px-5">
+      <div className="absolute right-4 top-4"><ThemeToggle /></div>
+      <div className="w-full max-w-xs">
+        <h1 className="font-display text-2xl font-semibold tracking-tight">Admin sign in</h1>
+        <form onSubmit={onSubmit} className="mt-8 space-y-4">
+          <label className="block text-sm text-muted">
+            Password
             <input
               type={show ? 'text' : 'password'}
               value={password}
               onChange={(e) => setPassword(e.target.value)}
-              placeholder="Password"
-              className="w-full bg-surface border border-surface rounded-xl px-4 py-3 pr-12 text-fg placeholder:text-muted focus:outline-none focus:border-accent"
+              autoComplete="current-password"
               required
+              className="mt-2 w-full rounded-sm border border-line bg-surface px-3 py-2 text-fg focus:border-accent"
             />
-            <button
-              type="button"
-              onClick={() => setShow(!show)}
-              className="absolute right-3 top-1/2 -translate-y-1/2 text-muted hover:text-fg"
-            >
-              {show ? <EyeOff size={18} /> : <Eye size={18} />}
-            </button>
-          </div>
-
-          {error && <p className="text-red-500 text-sm">{error}</p>}
-
-          <button
-            type="submit"
-            disabled={loading}
-            className="w-full bg-accent text-bg font-medium py-3 rounded-xl hover:opacity-90 transition-opacity disabled:opacity-50 flex items-center justify-center gap-2"
-          >
-            <Lock size={16} />
-            {loading ? 'Checking...' : 'Login'}
+          </label>
+          <label className="flex items-center gap-2 text-sm text-muted">
+            <input type="checkbox" checked={show} onChange={(e) => setShow(e.target.checked)} />
+            Show password
+          </label>
+          <p role="alert" className="min-h-5 text-sm text-red-500">{error}</p>
+          <button type="submit" disabled={loading} className="w-full rounded-sm bg-accent py-2 font-medium text-accent-ink disabled:opacity-50">
+            {loading ? 'Signing in…' : 'Sign in'}
           </button>
         </form>
-
-        <a href="/" className="block text-center text-sm text-muted hover:text-fg mt-6 transition-colors">
-          ← Back to Portfolio
-        </a>
+        <Link to="/" className="mt-6 block text-sm text-muted hover:text-fg">Back to portfolio</Link>
       </div>
-    </div>
+    </main>
   );
 }

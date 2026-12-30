@@ -21,7 +21,7 @@ export default function Education() {
             </tr>
             <tr>
               <th scope="row">Final year project</th>
-              <td>TEMi, where I am the main engineer</td>
+              <td>TEMi</td>
             </tr>
           </tbody>
         </table>
