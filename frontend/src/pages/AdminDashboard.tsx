@@ -1,167 +1,91 @@
 import { useCallback, useEffect, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
+import ThemeToggle from '../components/ui/ThemeToggle';
 import { fetchDashboard, logout } from '../services/api';
-import { LogOut, Users, Eye, MessageSquare, Clock, AlertCircle } from 'lucide-react';
 
-interface Message {
-  id: number;
-  name: string;
-  email: string;
-  message: string;
-  createdAt: string;
-}
+type Message = { id: number; name: string; email: string; message: string; createdAt: string };
+type Stats = { totalViews: number; uniqueVisitors: number; totalMessages: number };
 
-interface Stats {
-  totalViews: number;
-  uniqueVisitors: number;
-  totalMessages: number;
-}
+const button = 'rounded-sm border border-line px-3 py-1.5 text-sm hover:border-accent hover:text-accent';
 
 export default function AdminDashboard() {
-  const [messages, setMessages] = useState<Message[]>([]);
-  const [stats, setStats] = useState<Stats | null>(null);
-  const [loading, setLoading] = useState(true);
+  const [data, setData] = useState<{ messages: Message[]; stats: Stats } | null>(null);
   const [error, setError] = useState('');
+  const [loading, setLoading] = useState(true);
   const navigate = useNavigate();
 
-  const loadData = useCallback(async () => {
+  const signOut = useCallback(() => {
+    logout();
+    navigate('/admin/login');
+  }, [navigate]);
+
+  const load = useCallback(async () => {
     try {
-      const data = await fetchDashboard();
-      setMessages(data.messages);
-      setStats(data.stats);
+      setData(await fetchDashboard());
+      setError('');
     } catch (err) {
-      const msg = err instanceof Error ? err.message : 'Unknown error';
-      if (msg.includes('Unauthorized') || msg.includes('401')) {
-        setError('Session expired. Redirecting to login...');
-        setTimeout(() => {
-          logout();
-          navigate('/admin/login');
-        }, 2000);
-      } else {
-        setError(`Failed to load dashboard: ${msg}`);
-      }
+      if ((err as Error).message === 'Unauthorized') signOut();
+      else setError(err instanceof TypeError ? 'Cannot reach the server.' : (err as Error).message);
     } finally {
       setLoading(false);
     }
-  }, [navigate]);
+  }, [signOut]);
 
   useEffect(() => {
-    // eslint-disable-next-line react-hooks/set-state-in-effect -- standard fetch-on-mount pattern, not a bug
-    loadData();
-  }, [loadData]);
-
-  const handleLogout = () => {
-    logout();
-    navigate('/admin/login');
-  };
-
-  if (loading) {
-    return (
-      <div className="min-h-screen flex items-center justify-center bg-bg">
-        <div className="text-accent animate-pulse">Loading dashboard...</div>
-      </div>
-    );
-  }
+    // eslint-disable-next-line react-hooks/set-state-in-effect -- fetch on mount
+    load();
+  }, [load]);
 
   return (
-    <div className="min-h-screen bg-bg text-fg">
-      <header className="border-b border-surface bg-bg/80 backdrop-blur sticky top-0 z-50">
-        <div className="max-w-6xl mx-auto px-6 py-4 flex items-center justify-between">
-          <h1 className="font-display font-bold text-xl">Admin Dashboard</h1>
-          <button
-            onClick={handleLogout}
-            className="flex items-center gap-2 text-sm text-muted hover:text-fg transition-colors"
-          >
-            <LogOut size={16} />
-            Logout
+    <main className="mx-auto w-full max-w-3xl px-5 py-10">
+      <div className="flex items-center justify-between gap-3">
+        <h1 className="font-display text-2xl font-semibold tracking-tight">Dashboard</h1>
+        <div className="flex items-center gap-2">
+          <ThemeToggle />
+          <button type="button" onClick={() => { setLoading(true); load(); }} disabled={loading} className={button}>
+            {loading ? 'Loading…' : 'Refresh'}
           </button>
+          <button type="button" onClick={signOut} className={button}>Sign out</button>
         </div>
-      </header>
+      </div>
 
-      <main className="max-w-6xl mx-auto px-6 py-8">
-        {error && (
-          <div className="mb-6 p-4 rounded-xl bg-red-500/10 border border-red-500/20 text-red-400 text-sm flex items-start gap-3">
-            <AlertCircle size={18} className="shrink-0 mt-0.5" />
-            <div>
-              <p className="font-medium">{error}</p>
-              {error.includes('Failed to load') && (
-                <p className="mt-1 text-xs opacity-80">
-                  Check browser console (F12) for details. If CORS error, wait 2 minutes for backend redeploy.
-                </p>
-              )}
-            </div>
-          </div>
-        )}
+      {error && <p role="alert" className="mt-6 text-sm text-red-500">{error}</p>}
 
-        {stats && (
-          <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 mb-10">
-            <div className="bg-surface border border-surface/50 rounded-2xl p-6">
-              <div className="flex items-center gap-3 mb-2">
-                <Eye size={18} className="text-accent" />
-                <span className="text-muted text-sm">Total Views</span>
-              </div>
-              <p className="font-display font-bold text-3xl text-fg">{stats.totalViews}</p>
-            </div>
-            <div className="bg-surface border border-surface/50 rounded-2xl p-6">
-              <div className="flex items-center gap-3 mb-2">
-                <Users size={18} className="text-accent" />
-                <span className="text-muted text-sm">Unique Visitors</span>
-              </div>
-              <p className="font-display font-bold text-3xl text-fg">{stats.uniqueVisitors}</p>
-            </div>
-            <div className="bg-surface border border-surface/50 rounded-2xl p-6">
-              <div className="flex items-center gap-3 mb-2">
-                <MessageSquare size={18} className="text-accent" />
-                <span className="text-muted text-sm">Messages</span>
-              </div>
-              <p className="font-display font-bold text-3xl text-fg">{stats.totalMessages}</p>
-            </div>
-          </div>
-        )}
+      {data && (
+        <>
+          <h2 className="mb-4 mt-10 font-display text-lg font-semibold">Visits</h2>
+          <table className="table">
+            <tbody>
+              <tr><th scope="row">Total views</th><td>{data.stats.totalViews}</td></tr>
+              <tr><th scope="row">Unique visitors</th><td>{data.stats.uniqueVisitors}</td></tr>
+              <tr><th scope="row">Messages</th><td>{data.stats.totalMessages}</td></tr>
+            </tbody>
+          </table>
 
-        <h2 className="font-display font-bold text-lg mb-4 flex items-center gap-2">
-          <MessageSquare size={18} className="text-accent" />
-          Contact Messages
-        </h2>
-
-        <div className="bg-surface border border-surface/50 rounded-2xl overflow-hidden">
-          <div className="overflow-x-auto">
-            <table className="w-full text-sm">
+          <h2 className="mb-4 mt-10 font-display text-lg font-semibold">Messages</h2>
+          {data.messages.length === 0 ? (
+            <p className="text-muted">No messages.</p>
+          ) : (
+            <table className="table">
               <thead>
-                <tr className="border-b border-surface/50 text-muted text-left">
-                  <th className="px-6 py-4 font-medium">Name</th>
-                  <th className="px-6 py-4 font-medium">Email</th>
-                  <th className="px-6 py-4 font-medium">Message</th>
-                  <th className="px-6 py-4 font-medium">Date</th>
-                </tr>
+                <tr><th scope="col">From</th><th scope="col">Message</th></tr>
               </thead>
               <tbody>
-                {messages.length === 0 ? (
-                  <tr>
-                    <td colSpan={4} className="px-6 py-12 text-center text-muted">
-                      No messages yet.
-                    </td>
+                {data.messages.map((m) => (
+                  <tr key={m.id}>
+                    <th scope="row">
+                      {m.name}
+                      <a href={`mailto:${m.email}`} className="block break-all text-sm font-normal text-accent underline">{m.email}</a>
+                      <span className="block text-sm font-normal text-muted">{new Date(m.createdAt).toLocaleDateString()}</span>
+                    </th>
+                    <td className="whitespace-pre-wrap break-words">{m.message}</td>
                   </tr>
-                ) : (
-                  messages.map((m) => (
-                    <tr key={m.id} className="border-b border-surface/30 last:border-0 hover:bg-surface/50 transition-colors">
-                      <td className="px-6 py-4 font-medium text-fg">{m.name}</td>
-                      <td className="px-6 py-4 text-muted">{m.email}</td>
-                      <td className="px-6 py-4 text-muted max-w-xs truncate">{m.message}</td>
-                      <td className="px-6 py-4 text-muted whitespace-nowrap">
-                        <span className="flex items-center gap-1">
-                          <Clock size={12} />
-                          {new Date(m.createdAt).toLocaleDateString()}
-                        </span>
-                      </td>
-                    </tr>
-                  ))
-                )}
+                ))}
               </tbody>
             </table>
-          </div>
-        </div>
-      </main>
-    </div>
+          )}
+        </>
+      )}
+    </main>
   );
 }

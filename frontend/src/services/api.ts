@@ -18,7 +18,9 @@ export async function adminLogin(password: string) {
     headers: { 'Content-Type': 'application/json' },
     body: JSON.stringify({ password }),
   });
-  if (!res.ok) throw new Error('Invalid password');
+  if (res.status === 401) throw new Error('Wrong password.');
+  if (res.status === 429) throw new Error('Too many attempts. Try again in 15 minutes.');
+  if (!res.ok) throw new Error('The server could not sign you in. Try again shortly.');
   const data = await res.json();
   localStorage.setItem('admin_token', data.token);
   return data.token;
@@ -29,7 +31,8 @@ export async function fetchDashboard() {
   const res = await fetch(`${API_BASE}/api/admin/dashboard`, {
     headers: { Authorization: `Bearer ${token}` },
   });
-  if (!res.ok) throw new Error('Unauthorized');
+  if (res.status === 401) throw new Error('Unauthorized');
+  if (!res.ok) throw new Error('Could not load the dashboard. Try refreshing.');
   return res.json();
 }
 
