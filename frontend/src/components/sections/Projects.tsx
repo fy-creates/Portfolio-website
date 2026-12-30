@@ -1,3 +1,4 @@
+import Reveal from '../ui/Reveal';
 import Section from '../ui/Section';
 import Tag from '../ui/Tag';
 import { featured, more } from '../../data/projects';
@@ -19,6 +20,7 @@ export default function Projects() {
       <ul className="space-y-12">
         {featured.map((p) => (
           <li key={p.slug}>
+<Reveal>
             <h3 className="font-display tracking-tight text-xl font-semibold">{p.name}</h3>
             <p className="text-sm text-accent">{p.status}</p>
             <p className="mt-3 leading-relaxed text-muted">{p.summary}</p>
@@ -32,7 +34,8 @@ export default function Projects() {
                 {p.notes.map((n) => <li key={n}>{n}</li>)}
               </ul>
             </details>
-            <Links name={p.name} links={p.links} />
+            <Links name={p.name} links={p.links} /></Reveal>
+
           </li>
         ))}
       </ul>
@@ -41,9 +44,11 @@ export default function Projects() {
       <ul className="mt-4 divide-y divide-line border-y border-line">
         {more.map((m) => (
           <li key={m.name} className="py-5">
+<Reveal>
             <h4 className="font-medium">{m.name} <span className="text-sm text-muted">({m.status})</span></h4>
             <p className="mt-1 text-sm leading-relaxed text-muted">{m.description}</p>
-            <Links name={m.name} links={m.links} />
+            <Links name={m.name} links={m.links} /></Reveal>
+
           </li>
         ))}
       </ul>

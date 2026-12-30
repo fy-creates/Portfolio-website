@@ -1,3 +1,4 @@
+import Reveal from '../ui/Reveal';
 import Section from '../ui/Section';
 
 const interests = [
@@ -12,9 +13,11 @@ export default function Research() {
       <ul className="space-y-5">
         {interests.map(([title, text]) => (
           <li key={title}>
+<Reveal>
             <h3 className="font-medium">{title}</h3>
             <p className="mt-1 leading-relaxed text-muted">{text}</p>
-          </li>
+          </Reveal>
+</li>
         ))}
       </ul>
     </Section>

@@ -7,6 +7,7 @@ export default function ThemeToggle() {
 
   function toggle() {
     document.documentElement.dataset.theme = next;
+    document.querySelector('meta[name="theme-color"]')?.setAttribute('content', next === 'light' ? '#fbfbf8' : '#08080a');
     try {
       localStorage.setItem('theme', next);
     } catch {

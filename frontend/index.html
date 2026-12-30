@@ -3,6 +3,7 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#08080a" />
     <script>
       (function () {
         var t;
@@ -10,29 +11,29 @@
         if (t !== 'light' && t !== 'dark') t = matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark';
         document.documentElement.dataset.theme = t;
         document.documentElement.classList.add('js');
+        document.querySelector('meta[name="theme-color"]').content = t === 'light' ? '#fbfbf8' : '#08080a';
       })();
     </script>
 
-    <title>FY (Okorie Ifeanyi John) | Software Engineer, Frontend First</title>
-    <meta name="description" content="FY is a Computer Science student and frontend-first software engineer in Nigeria, building React interfaces, FastAPI services and AI-powered tools." />
+    <title>Ifeanyi Okorie (FY) | Software and Frontend Engineer</title>
+    <meta name="description" content="Portfolio of Ifeanyi Okorie (FY), a software and frontend engineer in Lagos, Nigeria, building web applications with React, TypeScript, Tailwind CSS and FastAPI." />
     <meta name="author" content="Okorie Ifeanyi John" />
-    <meta name="theme-color" content="#08080a" />
-    <link rel="canonical" href="https://portfolio-website-ruby-nine-45.vercel.app/" />
+    <link rel="canonical" href="https://ifeanyiokorie.vercel.app/" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
 
     <meta property="og:type" content="website" />
-    <meta property="og:site_name" content="FY" />
-    <meta property="og:url" content="https://portfolio-website-ruby-nine-45.vercel.app/" />
-    <meta property="og:title" content="FY | Software Engineer, Frontend First" />
-    <meta property="og:description" content="React interfaces, FastAPI services and AI-powered tools. Projects by Okorie Ifeanyi John, Computer Science student at Vision University." />
-    <meta property="og:image" content="https://portfolio-website-ruby-nine-45.vercel.app/og-image.png" />
+    <meta property="og:site_name" content="Ifeanyi Okorie" />
+    <meta property="og:url" content="https://ifeanyiokorie.vercel.app/" />
+    <meta property="og:title" content="Ifeanyi Okorie (FY) | Software and Frontend Engineer" />
+    <meta property="og:description" content="Portfolio of Ifeanyi Okorie (FY), a software and frontend engineer in Lagos, Nigeria, building web applications with React, TypeScript, Tailwind CSS and FastAPI." />
+    <meta property="og:image" content="https://ifeanyiokorie.vercel.app/og-image.png" />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
-    <meta property="og:image:alt" content="FY, software engineer, frontend first" />
+    <meta property="og:image:alt" content="Ifeanyi Okorie, software and frontend engineer" />
     <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:title" content="FY | Software Engineer, Frontend First" />
-    <meta name="twitter:description" content="React interfaces, FastAPI services and AI-powered tools." />
-    <meta name="twitter:image" content="https://portfolio-website-ruby-nine-45.vercel.app/og-image.png" />
+    <meta name="twitter:title" content="Ifeanyi Okorie (FY) | Software and Frontend Engineer" />
+    <meta name="twitter:description" content="Portfolio of Ifeanyi Okorie (FY), a software and frontend engineer in Lagos, Nigeria, building web applications with React, TypeScript, Tailwind CSS and FastAPI." />
+    <meta name="twitter:image" content="https://ifeanyiokorie.vercel.app/og-image.png" />
 
     <script type="application/ld+json">
     {
@@ -41,13 +42,14 @@
       "name": "Okorie Ifeanyi John",
       "alternateName": "FY",
       "jobTitle": "Software Engineer",
-      "url": "https://portfolio-website-ruby-nine-45.vercel.app/",
+      "image": "https://ifeanyiokorie.vercel.app/me.jpg",
+      "url": "https://ifeanyiokorie.vercel.app/",
       "sameAs": [
         "https://github.com/fy-creates",
         "https://www.linkedin.com/in/ifeanyi-okorie-59a040313",
         "https://x.com/FY_lowkey"
       ],
-      "address": { "@type": "PostalAddress", "addressCountry": "NG" }
+      "address": { "@type": "PostalAddress", "addressLocality": "Lagos", "addressCountry": "NG" }
     }
     </script>
   </head>

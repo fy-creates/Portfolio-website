@@ -1,7 +1,7 @@
 import { useEffect, useRef, type ReactNode } from 'react';
 
 /** Fades content in once when it scrolls into view. */
-export default function Reveal({ children }: { children: ReactNode }) {
+export default function Reveal({ children, delay = 0 }: { children: ReactNode; delay?: number }) {
   const ref = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
@@ -25,7 +25,7 @@ export default function Reveal({ children }: { children: ReactNode }) {
   }, []);
 
   return (
-    <div ref={ref} className="reveal">
+    <div ref={ref} className="reveal" style={{ transitionDelay: `${delay}ms` }}>
       {children}
     </div>
   );

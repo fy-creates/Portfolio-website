@@ -12,7 +12,7 @@ export default function About() {
   return (
     <section id="about" aria-labelledby="about-title" className="pt-24 pb-16">
       <div className="mx-auto grid w-full max-w-3xl items-center gap-10 px-5 sm:grid-cols-[1fr_auto]">
-        <div className="sm:order-2">
+        <div className="enter sm:order-2" style={{ animationDelay: '120ms' }}>
           {hasPhoto ? (
             <img
               src="/me.jpg"
@@ -28,7 +28,7 @@ export default function About() {
             </div>
           )}
         </div>
-        <div>
+        <div className="enter">
           <h1 id="about-title" className="font-display tracking-tight text-4xl font-semibold leading-tight sm:text-5xl">{site.fullName}</h1>
           <p className="mt-2 text-lg text-accent">Software and frontend engineer</p>
           <p className="mt-5 leading-relaxed text-muted">
@@ -37,7 +37,7 @@ export default function About() {
             and I’m exploring how AI can make everyday tools more useful.
           </p>
         </div>
-        <ul className="flex flex-wrap gap-2 sm:order-3 sm:col-span-2">
+        <ul className="enter flex flex-wrap gap-2 sm:order-3 sm:col-span-2" style={{ animationDelay: '240ms' }}>
           {socials.map((s) => (
             <li key={s.id}>
               <a href={s.href} target="_blank" rel="noopener noreferrer" className={button}>
