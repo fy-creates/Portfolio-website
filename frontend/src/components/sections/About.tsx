@@ -1,58 +1,54 @@
-import { ArrowUpRight } from 'lucide-react';
-import Section from '../ui/Section';
-import Reveal from '../ui/Reveal';
-import { site, ventures } from '../../data/site';
+import { useState } from 'react';
+import { Download, Mail } from 'lucide-react';
+import { SocialIcon } from '../ui/Icons';
+import { site, socials } from '../../data/site';
+
+const button = 'inline-flex items-center gap-2 rounded-full border border-line px-4 py-2 text-sm hover:border-accent hover:text-accent';
 
 export default function About() {
-  return (
-    <Section id="about" index="01" title="About" intro="A computer science student who learns by building.">
-      <div className="grid gap-12 lg:grid-cols-[1.3fr_1fr]">
-        <Reveal className="space-y-5 text-lg leading-relaxed text-muted">
-          <p>
-            I’m a 400-level Computer Science student at {site.school}, working toward a career in software
-            engineering. My strongest ground is the frontend: React, Tailwind and component-driven interfaces.
-            I’m extending that into backend services with Python and FastAPI, and into AI-powered applications.
-          </p>
-          <p>
-            Each project here started with a real problem, from tracking chapel attendance to structuring an
-            inventory product to making a research agent cite its evidence, and each one taught me something a
-            tutorial couldn’t.
-          </p>
-          <p>
-            Before software I started a design studio. It still shapes how I think about hierarchy, spacing and
-            usability, but engineering is where I’m investing my time. The long-term goal is to build useful
-            technology products and, eventually, technology businesses.
-          </p>
-        </Reveal>
+  // Put your picture at public/me.jpg. Initials show until then.
+  const [hasPhoto, setHasPhoto] = useState(true);
 
-        <Reveal>
-          <p className="font-mono text-xs tracking-widest text-muted">ALSO</p>
-          <ul className="mt-4 divide-y divide-line border-y border-line">
-            {ventures.map((v) => (
-              <li key={v.name} className="py-5">
-                <div className="flex items-start justify-between gap-4">
-                  <div>
-                    <p className="font-display text-lg text-fg">{v.name}</p>
-                    <p className="font-mono text-xs text-accent">{v.role}</p>
-                    <p className="mt-2 text-sm text-muted">{v.note}</p>
-                  </div>
-                  {v.href && (
-                    <a
-                      href={v.href}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      aria-label={`Visit ${v.name}`}
-                      className="mt-1 text-muted transition-colors hover:text-accent"
-                    >
-                      <ArrowUpRight size={20} />
-                    </a>
-                  )}
-                </div>
-              </li>
-            ))}
-          </ul>
-        </Reveal>
+  return (
+    <section id="about" aria-labelledby="about-title" className="pt-32 pb-16">
+      <div className="mx-auto grid w-full max-w-3xl items-center gap-10 px-5 sm:grid-cols-[1fr_auto]">
+        <div className="sm:order-2">
+          {hasPhoto ? (
+            <img
+              src="/me.jpg"
+              alt={site.fullName}
+              width={208}
+              height={208}
+              onError={() => setHasPhoto(false)}
+              className="h-40 w-40 rounded-full border border-line object-cover sm:h-52 sm:w-52"
+            />
+          ) : (
+            <div aria-hidden className="flex h-40 w-40 items-center justify-center rounded-full border border-line bg-surface font-display text-4xl sm:h-52 sm:w-52">
+              FY
+            </div>
+          )}
+        </div>
+        <div>
+          <h1 id="about-title" className="font-display text-4xl font-bold leading-tight sm:text-5xl">{site.fullName}</h1>
+          <p className="mt-2 text-lg text-accent">Software and frontend engineer</p>
+          <p className="mt-5 leading-relaxed text-muted">
+            I’m FY, a 400-level Computer Science student at {site.school}. My strongest ground is the frontend with
+            React and Tailwind CSS, and I’m extending into backend services with Python and FastAPI and into
+            AI-powered applications. I founded FY Creative Studios and co-founded Zenvic.
+          </p>
+        </div>
+        <ul className="flex flex-wrap gap-2 sm:order-3 sm:col-span-2">
+          {socials.map((s) => (
+            <li key={s.id}>
+              <a href={s.href} target="_blank" rel="noopener noreferrer" className={button}>
+                <SocialIcon id={s.id} width={15} height={15} /> {s.label}
+              </a>
+            </li>
+          ))}
+          <li><a href={`mailto:${site.email}`} className={button}><Mail size={15} /> Email</a></li>
+          <li><a href={site.resume.href} download={site.resume.filename} className={button}><Download size={15} /> Resume</a></li>
+        </ul>
       </div>
-    </Section>
+    </section>
   );
 }

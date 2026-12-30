@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react';
 import { Menu, X } from 'lucide-react';
 import { nav, socials } from '../../data/site';
 import { GithubIcon } from '../ui/Icons';
+import ThemeToggle from '../ui/ThemeToggle';
 
 export default function Header() {
   const [open, setOpen] = useState(false);
@@ -28,32 +29,20 @@ export default function Header() {
         scrolled || open ? 'border-b border-line bg-bg/90 backdrop-blur' : 'border-b border-transparent'
       }`}
     >
-      <div className="mx-auto flex h-16 w-full max-w-6xl items-center justify-between px-5 sm:px-8">
-        <a href="#top" className="font-display text-xl font-bold tracking-tight text-fg" aria-label="FY, back to top">
+      <div className="mx-auto flex h-16 w-full max-w-3xl items-center justify-between px-5">
+        <a href="#about" className="font-display text-xl font-bold tracking-tight text-fg" aria-label="FY, back to top">
           FY<span className="text-accent">.</span>
         </a>
 
-        <nav aria-label="Primary" className="hidden items-center gap-8 md:flex">
+        <div className="ml-auto mr-1 md:order-last md:ml-3 md:mr-0"><ThemeToggle /></div>
+
+        <nav aria-label="Primary" className="hidden items-center gap-5 md:flex">
           {nav.filter((n) => n.label !== 'Contact').map((n) => (
             <a key={n.href} href={n.href} className="text-sm text-muted transition-colors hover:text-fg">
               {n.label}
             </a>
           ))}
-          <a
-            href={github.href}
-            target="_blank"
-            rel="noopener noreferrer"
-            aria-label="FY on GitHub"
-            className="text-muted transition-colors hover:text-accent"
-          >
-            <GithubIcon />
-          </a>
-          <a
-            href="#contact"
-            className="bg-accent px-4 py-2 text-sm font-medium text-accent-ink transition-opacity hover:opacity-90"
-          >
-            Contact
-          </a>
+          <a href="#contact" className="text-sm text-muted hover:text-fg">Contact</a>
         </nav>
 
         <button

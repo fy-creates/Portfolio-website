@@ -3,7 +3,14 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <script>document.documentElement.classList.add('js');</script>
+    <script>
+      (function () {
+        var t;
+        try { t = localStorage.getItem('theme'); } catch (e) {}
+        if (t !== 'light' && t !== 'dark') t = matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark';
+        document.documentElement.dataset.theme = t;
+      })();
+    </script>
 
     <title>FY (Okorie Ifeanyi John) | Software Engineer, Frontend First</title>
     <meta name="description" content="FY is a Computer Science student and frontend-first software engineer in Nigeria, building React interfaces, FastAPI services and AI-powered tools." />

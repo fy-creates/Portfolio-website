@@ -4,12 +4,12 @@ import { SocialIcon } from '../ui/Icons';
 export default function Footer() {
   return (
     <footer className="border-t border-line py-10">
-      <div className="mx-auto flex w-full max-w-6xl flex-col gap-8 px-5 sm:px-8 md:flex-row md:items-center md:justify-between">
+      <div className="mx-auto flex w-full max-w-3xl flex-col gap-8 px-5 sm:px-8 md:flex-row md:items-center md:justify-between">
         <div>
           <p className="font-display text-lg font-bold">
             FY<span className="text-accent">.</span>
           </p>
-          <p className="mt-1 font-mono text-xs text-muted">
+          <p className="mt-1 text-xs text-muted">
             © {new Date().getFullYear()} {site.fullName}
           </p>
         </div>
